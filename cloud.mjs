@@ -34,7 +34,7 @@ try{
  }
  if(!token.refresh_token)throw Error();
  put('drive.conf','[vault]\ntype = drive\nscope = drive.file\n'+settings+'token = '+JSON.stringify(token)+'\n');
- const remote='vault:Tuition Cloud Archives/'+file;
+ const remote=(client_id?'vault:Tuition Drive Archives/':'vault:Tuition Cloud Archives/')+file;
  const drive=(...args)=>run('rclone',['--config',join(dir,'drive.conf'),...args]);
  drive('copyto','--immutable',file,remote);
  stage='Drive verification';
