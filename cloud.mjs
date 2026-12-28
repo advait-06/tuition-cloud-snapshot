@@ -26,9 +26,14 @@ try{
    writeFileSync(process.argv[3],bytes,{flag:'wx',mode:0o600});
  }else{
  stage='Drive copy';
- const token=JSON.parse(process.env.DRIVE_TOKEN);
+ const {client_id,client_secret,...token}=JSON.parse(process.env.DRIVE_TOKEN);
+ let settings='';
+ if(client_id||client_secret){
+   if(!/^[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(client_id)||!/^[A-Za-z0-9_-]{10,}$/.test(client_secret))throw Error();
+   settings='client_id = '+client_id+'\nclient_secret = '+client_secret+'\n';
+ }
  if(!token.refresh_token)throw Error();
- put('drive.conf','[vault]\ntype = drive\nscope = drive.file\ntoken = '+JSON.stringify(token)+'\n');
+ put('drive.conf','[vault]\ntype = drive\nscope = drive.file\n'+settings+'token = '+JSON.stringify(token)+'\n');
  const remote='vault:Tuition Cloud Archives/'+file;
  const drive=(...args)=>run('rclone',['--config',join(dir,'drive.conf'),...args]);
  drive('copyto','--immutable',file,remote);
