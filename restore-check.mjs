@@ -38,7 +38,7 @@ try {
   const sql = (s) =>
     run("psql", "-XAt", "-U", "postgres", "-v", "ON_ERROR_STOP=1", "-c", s);
   sql(
-    "ALTER SCHEMA public RENAME TO empty_template; CREATE ROLE cloud_admin; CREATE ROLE neon_superuser; CREATE ROLE tuition_owner; CREATE ROLE tuition_api; CREATE ROLE tuition_backup;",
+    "ALTER SCHEMA public RENAME TO empty_template; CREATE ROLE cloud_admin; CREATE ROLE neon_superuser; CREATE ROLE tuition_owner; CREATE ROLE tuition_api; CREATE ROLE tuition_backup; CREATE ROLE tuition_console;",
   );
   docker(
     [
